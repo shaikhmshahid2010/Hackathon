@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Usage Dashboard{% endblock %}
+{% block content %}
+<h1>Usage Dashboard</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ total_messages }}</div>
+        <div class="stat-label">Total messages</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ total_conversations }}</div>
+        <div class="stat-label">Total conversations</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ total_input_tokens + total_output_tokens }}</div>
+        <div class="stat-label">Total tokens ({{ total_input_tokens }} in / {{ total_output_tokens }} out)</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">${{ "%.4f"|format(total_cost) }}</div>
+        <div class="stat-label">Estimated total cost</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Intent breakdown</h2>
+    <table class="data-table">
+        <thead><tr><th>Intent</th><th>Count</th></tr></thead>
+        <tbody>
+        {% for intent, count in intent_counts.items() %}
+            <tr><td>{{ intent }}</td><td>{{ count }}</td></tr>
+        {% else %}
+            <tr><td colspan="2" class="muted">No assistant replies logged yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Usage per user</h2>
+    <table class="data-table">
+        <thead>
+            <tr><th>User</th><th>Conversations</th><th>Messages</th><th>Tokens</th><th>Est. cost</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for row in user_rows %}
+            <tr>
+                <td>{{ row.email }}</td>
+                <td>{{ row.conversations }}</td>
+                <td>{{ row.messages }}</td>
+                <td>{{ row.tokens }}</td>
+                <td>${{ "%.4f"|format(row.cost) }}</td>
+                <td><a href="{{ url_for('admin.user_conversations', user_id=row.user_id) }}">View chats</a></td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6" class="muted">No usage yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Knowledge Base{% endblock %}
+{% block content %}
+<h1>FAQ Knowledge Base</h1>
+
+<div class="card">
+    <h2>Upload a document</h2>
+    <p class="muted">Supported formats: <strong>{{ allowed_extensions }}</strong></p>
+    <form method="POST" action="{{ url_for('admin.upload_document') }}" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".pdf,.txt,.json" required>
+        <button type="submit" class="btn btn-primary">Upload</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Uploaded documents</h2>
+    <table class="data-table" id="documents-table">
+        <thead>
+            <tr>
+                <th>Filename</th><th>Type</th><th>Status</th><th>Pages</th><th>Chunks</th>
+                <th>Uploaded</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for doc in documents %}
+            <tr data-doc-id="{{ doc.id }}">
+                <td>{{ doc.filename }}</td>
+                <td><span class="badge badge-type">{{ doc.file_type|upper }}</span></td>
+                <td>
+                    <span class="badge badge-{{ doc.status }}" data-field="status">{{ doc.status }}</span>
+                    {% if doc.status == 'failed' and doc.error_message %}
+                        <div class="error-text">{{ doc.error_message }}</div>
+                    {% endif %}
+                </td>
+                <td data-field="page_count">{{ doc.page_count if doc.page_count is not none else '—' }}</td>
+                <td data-field="chunk_count">{{ doc.chunk_count if doc.chunk_count is not none else '—' }}</td>
+                <td>{{ doc.uploaded_at.strftime('%Y-%m-%d %H:%M') if doc.uploaded_at else '—' }}</td>
+                <td class="actions">
+                    <form method="POST" action="{{ url_for('admin.ingest_document_route', doc_id=doc.id) }}" class="inline-form">
+                        <button type="submit" class="btn btn-small">Ingest</button>
+                    </form>
+                    <form method="POST" action="{{ url_for('admin.delete_document', doc_id=doc.id) }}" class="inline-form"
+                          onsubmit="return confirm('Delete this document and remove it from the vector store?');">
+                        <button type="submit" class="btn btn-small btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="7" class="muted">No documents uploaded yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script src="{{ url_for('static', filename='js/documents.js') }}"></script>
+{% endblock %}

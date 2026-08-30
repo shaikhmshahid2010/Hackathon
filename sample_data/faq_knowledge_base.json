@@ -1,0 +1,22 @@
+[
+  {
+    "question": "What is your return policy?",
+    "answer": "You can return any item within 14 days of delivery for a full refund, as long as it is unused and in original packaging."
+  },
+  {
+    "question": "How long does shipping take?",
+    "answer": "Standard shipping takes 3-5 business days within the country. Express shipping (extra fee) takes 1-2 business days."
+  },
+  {
+    "question": "Do you ship internationally?",
+    "answer": "Currently we only ship within Pakistan. International shipping is planned for next year."
+  },
+  {
+    "question": "What payment methods do you accept?",
+    "answer": "We accept cash on delivery, bank transfer, and major credit/debit cards."
+  },
+  {
+    "question": "How can I contact customer support?",
+    "answer": "You can email support@shopbot-example.com or use this chat — we're available 9 AM to 9 PM daily."
+  }
+]

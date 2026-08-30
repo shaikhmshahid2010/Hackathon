@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+instance/
+vector_store/*.index
+vector_store/*.json
+uploads/*
+!uploads/.gitkeep
+!vector_store/.gitkeep
+venv/
+venv2/
+.venv/
+*.db

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<div class="card auth-card">
+    <h1>Create account</h1>
+    <form method="POST" action="{{ url_for('auth.signup') }}">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required autofocus>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required minlength="8">
+        <label for="confirm_password">Confirm password</label>
+        <input type="password" id="confirm_password" name="confirm_password" required minlength="8">
+        <button type="submit" class="btn btn-primary">Sign up</button>
+    </form>
+    <p class="muted">Already have an account? <a href="{{ url_for('auth.login') }}">Login</a></p>
+    <p class="muted">Admin accounts are seeded via <code>flask create-admin</code>, not this form.</p>
+</div>
+{% endblock %}

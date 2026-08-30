@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ user.email }}'s Chats{% endblock %}
+{% block content %}
+<h1>{{ user.email }}'s Chats</h1>
+<p><a href="{{ url_for('admin.dashboard') }}">&laquo; Back to dashboard</a></p>
+
+<div class="card">
+    <table class="data-table">
+        <thead>
+            <tr><th>Chat title</th><th>Messages</th><th>Tokens</th><th>Est. cost</th><th>Last active</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for c in conversations %}
+            <tr>
+                <td>{{ c.title }}</td>
+                <td>{{ c.message_count }}</td>
+                <td>{{ c.tokens }}</td>
+                <td>${{ "%.4f"|format(c.cost) }}</td>
+                <td>{{ c.updated_at.strftime('%Y-%m-%d %H:%M') if c.updated_at else '—' }}</td>
+                <td><a href="{{ url_for('admin.user_conversation_detail', user_id=user.id, conversation_id=c.id) }}">View</a></td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6" class="muted">This user has no chats yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

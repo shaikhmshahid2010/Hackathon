@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Chat: {{ conversation.title }}{% endblock %}
+{% block content %}
+<h1>{{ conversation.title }}</h1>
+<p class="muted">User: {{ user.email }}</p>
+<p><a href="{{ url_for('admin.user_conversations', user_id=user.id) }}">&laquo; Back to {{ user.email }}'s chats</a></p>
+
+<div class="card">
+    <div class="chat-window read-only">
+        {% for m in messages %}
+            <div class="chat-message {{ 'user' if m.role == 'user' else 'bot' }}">
+                <div class="bubble">{{ m.content }}</div>
+                {% if m.role == 'assistant' %}
+                    <div class="msg-meta">
+                        intent: {{ m.intent or '—' }} ·
+                        tokens: {{ (m.input_tokens or 0) + (m.output_tokens or 0) }} ·
+                        cost: ${{ "%.6f"|format(m.cost or 0) }} ·
+                        {{ m.latency_ms or '—' }} ms
+                    </div>
+                {% endif %}
+            </div>
+        {% else %}
+            <p class="muted">No messages in this chat yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

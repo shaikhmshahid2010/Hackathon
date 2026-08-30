@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Chat{% endblock %}
+{% set container_class = "wide" %}
+{% block content %}
+<div class="chat-layout">
+    <aside class="chat-sidebar">
+        <form method="POST" action="{{ url_for('chat.new_conversation') }}">
+            <button type="submit" class="btn btn-primary btn-block">+ New chat</button>
+        </form>
+        <ul class="conversation-list">
+            {% for c in conversations %}
+                <li class="{{ 'active' if active_conversation and c.id == active_conversation.id else '' }}">
+                    <a href="{{ url_for('chat.view_conversation', conversation_id=c.id) }}">{{ c.title }}</a>
+                    <form method="POST" action="{{ url_for('chat.delete_conversation', conversation_id=c.id) }}"
+                          class="inline-form" onsubmit="return confirm('Delete this chat?');">
+                        <button type="submit" class="btn-icon" title="Delete">&times;</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    </aside>
+
+    <div class="chat-wrapper">
+        <div class="chat-window" id="chat-window">
+            {% if not messages %}
+                <div class="chat-message bot">
+                    <div class="bubble">Hi! Ask me about our products/policies, or say something like "I want to order a wireless mouse" or "track my order ORD-XYZ".</div>
+                </div>
+            {% endif %}
+            {% for m in messages %}
+                <div class="chat-message {{ 'user' if m.role == 'user' else 'bot' }}">
+                    <div class="bubble">{{ m.content }}</div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <form id="chat-form" class="chat-input-row" data-conversation-id="{{ active_conversation.id }}">
+            <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off" required>
+            <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
