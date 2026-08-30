@@ -1,3 +1,9 @@
+project screenshot aur recoding 
+
+https://drive.google.com/drive/folders/1FgrsxGlGIG3tXfBsDR5nO3ot0PaYqhQ8?usp=sharing
+
+
+
 # ShopBot — Customer Support & Order Assistant (GenAI Hackathon Submission)
 
 A Flask web app for an online store's chatbot that handles **both** FAQ
@@ -113,12 +119,12 @@ git clone <this-repo-url>
 cd hackathon-app
 
 python3 -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+source venv/bin/activate       
 
 pip install -r requirements.txt
 
 cp .env.example .env
-# edit .env and set at least SECRET_KEY and GOOGLE_API_KEY
+
 ```
 
 ### Seed the admin account
